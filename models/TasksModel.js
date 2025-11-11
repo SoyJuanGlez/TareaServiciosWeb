@@ -1,6 +1,6 @@
 const Tasks = [
     {id: 1, name: 'Tarea 1', completed: false},
-    {id: 1, name: 'Tarea 2', completed: false}
+    {id: 2, name: 'Tarea 2', completed: false}
 ];
 
 function getAllTask(){
@@ -18,6 +18,7 @@ function createTask({name}){
 }
 
 function updateTask(id, {name, completed}){
+    id = Number(id);
     const taskIndex = Tasks.findIndex(task => task.id === id);
     if(taskIndex === -1) return null;
     Tasks[taskIndex] = {
@@ -29,6 +30,7 @@ function updateTask(id, {name, completed}){
 }
 
 const deleteTask = (id) => {
+    id = Number(id);
     const taskIndex = Tasks.findIndex(task => task.id === id);
     if(taskIndex === -1) return false;
     Tasks.splice(taskIndex, 1);
